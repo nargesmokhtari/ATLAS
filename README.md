@@ -89,7 +89,7 @@ import torch
 from model.atlas import ATLAS, Config
 from train import generate
 
-checkpoint = torch.load("best.pt", map_location="cpu", weights_only=True)
+checkpoint = torch.load("best.pt", map_location="gpu", weights_only=True)
 chars = checkpoint["chars"]
 model = ATLAS(Config(**checkpoint["config"]), len(chars))
 model.load_state_dict(checkpoint["model"])
